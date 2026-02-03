@@ -1,0 +1,144 @@
+/* App-specific styles */
+
+/* Smooth scrolling for anchor links */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Ensure sections stack properly */
+main {
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Z-index stacking for pinned sections */
+#hero {
+  z-index: 10;
+}
+
+#signature-chai {
+  z-index: 20;
+}
+
+#the-space {
+  z-index: 30;
+}
+
+#our-story {
+  z-index: 40;
+}
+
+#visit-us {
+  z-index: 50;
+}
+
+#events {
+  z-index: 60;
+}
+
+#reviews {
+  z-index: 70;
+}
+
+#contact {
+  z-index: 80;
+}
+
+/* Mobile responsiveness for pinned sections */
+@media (max-width: 768px) {
+  .section-pinned {
+    min-height: 100vh;
+    height: auto;
+  }
+
+  /* Stack photo cards and text blocks on mobile */
+  .section-pinned > div:first-of-type:not(.absolute) {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: 90vw !important;
+    height: 50vh !important;
+    margin: 2vh auto;
+  }
+
+  .section-pinned .absolute.left-\[6vw\] {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: 90vw !important;
+    margin: 2vh auto;
+    padding: 0 4vw;
+  }
+
+  .section-pinned .absolute.left-\[52vw\] {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: 90vw !important;
+    height: 50vh !important;
+    margin: 2vh auto;
+  }
+
+  .section-pinned .absolute.left-\[56vw\] {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: 90vw !important;
+    margin: 2vh auto;
+    padding: 0 4vw;
+  }
+
+  /* Hide red rules on mobile */
+  .red-rule {
+    display: none;
+  }
+
+  /* Adjust headings */
+  .heading-xl {
+    font-size: clamp(32px, 8vw, 48px) !important;
+  }
+
+  .heading-lg {
+    font-size: clamp(28px, 6vw, 40px) !important;
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Focus styles for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #D93A3A;
+  outline-offset: 2px;
+}
+
+/* Print styles */
+@media print {
+  .grain-overlay,
+  nav,
+  .btn-primary,
+  .btn-secondary,
+  .btn-accent {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}
